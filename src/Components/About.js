@@ -8,7 +8,6 @@ const About = (props) => {
       var city = props.data.address.city;
       var state = props.data.address.state;
       var country = props.data.address.country;
-      var phone = props.data.phone;
       var email = props.data.email;
       var resumeDownload = props.data.resume_download;
    }
@@ -31,7 +30,6 @@ const About = (props) => {
                         <span>{city}<br />
                            {state}, {country}
                         </span><br />
-                        <span>{phone}</span><br />
                         <span>{email}</span>
                      </p>
                   </div>

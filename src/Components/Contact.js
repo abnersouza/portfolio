@@ -8,7 +8,8 @@ const Contact = ({ data }) => {
 
    const handleSubmit = (e) => {
       e.preventDefault();
-      window.open(`mailto:${email}?subject=${subject}&body=${name}:${message}`);
+      const body = `${name} (${email})\n\n${message}`;
+      window.location.href = `mailto:${data.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
    }
 
    return (
@@ -59,12 +60,12 @@ const Contact = ({ data }) => {
 
             <aside className="four columns footer-widgets">
                <div className="widget widget_contact">
-                  <h4>Address and Phone</h4>
+                  <h4>Contact Details</h4>
                   <p className="address">
                      {data?.name}<br />
                      {data?.address.street} <br />
                      {data?.address.city}, {data?.address.state} {data?.address.zip}<br />
-                     <span>{data?.phone}</span>
+                     <span>{data?.email}</span>
                   </p>
                </div>
                <div className="widget widget_tweets">
