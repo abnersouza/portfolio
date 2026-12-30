@@ -127,23 +127,51 @@
   <div class="base wrap">
     <div class="location"><svg aria-hidden="true"><use href="#globe"/></svg><span>Florianópolis, Brazil</span><time title="Local time in Florianópolis"></time></div>
     <div class="island-tools" hidden>
-      <button id="rotate" type="button" aria-expanded="false" aria-controls="angles" title="Drag the island sideways or use the arrow keys.">
+      <button id="rotate" hidden type="button" aria-haspopup="dialog" aria-controls="map" title="Drag to rotate and tilt. Scroll or pinch to zoom.">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6l2 2V3M20 8h-5M21 12a9 9 0 0 1-15 6l-2-2v5M4 16h5"/></svg>
-        <span>Rotate island</span>
+        <span>3D island</span>
       </button>
-      <div id="angles" role="group" aria-label="Island angle" hidden>
-        <p id="drag-hint">Drag the island sideways or use the arrow keys.</p>
-        <div class="angle-controls">
-          <button type="button" id="left" aria-label="Rotate left"><svg aria-hidden="true"><use href="#down"/></svg></button>
-          <input type="range" min="-35" max="35" step="1" value="0" id="angle" aria-label="Island angle" aria-describedby="drag-hint">
-          <button type="button" id="right" aria-label="Rotate right"><svg aria-hidden="true"><use href="#down"/></svg></button>
-        </div>
-        <div class="angle-actions"><button type="button" id="reset">Centre</button><button type="button" id="close">Close</button></div>
-      </div>
       <button id="terrain" type="button" title="Stylised terrain of Santa Catarina Island." data-wire="Line view" data-solid="Colour view"><svg aria-hidden="true"><use href="#layers"/></svg><span>Line view</span></button>
     </div>
   </div>
 </header>
+<dialog id="map" aria-labelledby="map-title" aria-describedby="map-hint">
+  <canvas id="globe-view" role="img" aria-label="Relief of Santa Catarina Island, Florianópolis. Hills extend from north to south, with Lagoa da Conceição to the east and Lagoa do Peri in the south."></canvas>
+  <div class="map-heading">
+    <h2 id="map-title">Santa Catarina Island</h2>
+    <div class="regions" role="group" aria-label="Explore the terrain">
+      <button id="reset" type="button">Full island</button>
+      <button type="button" data-area="north">North</button>
+      <button type="button" data-area="centre">Centre</button>
+      <button type="button" data-area="south">South</button>
+    </div>
+  </div>
+  <button type="button" id="close" autofocus aria-label="Close" title="Close (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <button id="compass" type="button" aria-label="Point north up" title="Point north up">
+    <span aria-hidden="true">N<svg viewBox="0 0 20 24"><path d="M10 1 2 23l8-5 8 5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="map-zoom">
+    <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20"/></svg></button>
+  </div>
+  <div class="map-bottom">
+    <p id="map-hint">Drag to rotate and tilt. Scroll or pinch to zoom.</p>
+    <div class="map-controls" role="group" aria-label="Explore the terrain">
+      <button id="orbit" type="button" aria-pressed="true">Rotate</button>
+      <button id="move" type="button" aria-pressed="false">Pan</button>
+      <button id="left" type="button" aria-label="Left" title="Left"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="right" type="button" aria-label="Right" title="Right"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="up" type="button" aria-label="Up" title="Up"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="downward" type="button" aria-label="Down" title="Down"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+  </div>
+  <div class="map-key">
+    <span class="heights" aria-label="Approximate elevation from 0 to 535 metres" role="img">0 <i></i> 535 m</span>
+    <span id="exaggeration">Height ×5</span>
+  </div>
+  <a class="map-credit" href="/assets/terrain.txt" target="_blank" rel="noopener" aria-describedby="new-tab">Copernicus DEM · 30 m ↗</a>
+  <p id="map-status" role="status" data-loading="Loading terrain…" data-error="Map unavailable. Close and try again." data-flat="2D view"></p>
+</dialog>
 <main id="content" tabindex="-1">
 <span id="new-tab" hidden>opens in a new tab</span>
 <section id="projects" class="wrap section" aria-labelledby="projects-title" tabindex="-1">

@@ -69,7 +69,7 @@
         ]
       },
       {
-        "source": "/@(service-worker.js|portfolio.js|island.js|portfolio.css|robots.txt|sitemap.xml|llms.txt|llm.txt)",
+        "source": "/@(service-worker.js|portfolio.js|island.js|explorer.js|portfolio.css|robots.txt|sitemap.xml|llms.txt|llm.txt)",
         "headers": [
           {
             "key": "Cache-Control",

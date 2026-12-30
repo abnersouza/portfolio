@@ -127,23 +127,51 @@
   <div class="base wrap">
     <div class="location"><svg aria-hidden="true"><use href="#globe"/></svg><span>Florianópolis, Brasil</span><time title="Hora local em Florianópolis"></time></div>
     <div class="island-tools" hidden>
-      <button id="rotate" type="button" aria-expanded="false" aria-controls="angles" title="Arraste a ilha para os lados ou use as setas.">
+      <button id="rotate" hidden type="button" aria-haspopup="dialog" aria-controls="map" title="Arraste para girar e inclinar. Use a roda ou dois dedos para ampliar.">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6l2 2V3M20 8h-5M21 12a9 9 0 0 1-15 6l-2-2v5M4 16h5"/></svg>
-        <span>Girar ilha</span>
+        <span>Ilha 3D</span>
       </button>
-      <div id="angles" role="group" aria-label="Ângulo da ilha" hidden>
-        <p id="drag-hint">Arraste a ilha para os lados ou use as setas.</p>
-        <div class="angle-controls">
-          <button type="button" id="left" aria-label="Girar para a esquerda"><svg aria-hidden="true"><use href="#down"/></svg></button>
-          <input type="range" min="-35" max="35" step="1" value="0" id="angle" aria-label="Ângulo da ilha" aria-describedby="drag-hint">
-          <button type="button" id="right" aria-label="Girar para a direita"><svg aria-hidden="true"><use href="#down"/></svg></button>
-        </div>
-        <div class="angle-actions"><button type="button" id="reset">Centralizar</button><button type="button" id="close">Fechar</button></div>
-      </div>
       <button id="terrain" type="button" title="Relevo estilizado da Ilha de Santa Catarina." data-wire="Ver em linhas" data-solid="Ver em cores"><svg aria-hidden="true"><use href="#layers"/></svg><span>Ver em linhas</span></button>
     </div>
   </div>
 </header>
+<dialog id="map" aria-labelledby="map-title" aria-describedby="map-hint">
+  <canvas id="globe-view" role="img" aria-label="Relevo da Ilha de Santa Catarina, em Florianópolis. A cadeia de morros segue de norte a sul, com a Lagoa da Conceição a leste e a Lagoa do Peri ao sul."></canvas>
+  <div class="map-heading">
+    <h2 id="map-title">Ilha de Santa Catarina</h2>
+    <div class="regions" role="group" aria-label="Explorar o relevo">
+      <button id="reset" type="button">Ilha inteira</button>
+      <button type="button" data-area="north">Norte</button>
+      <button type="button" data-area="centre">Centro</button>
+      <button type="button" data-area="south">Sul</button>
+    </div>
+  </div>
+  <button type="button" id="close" autofocus aria-label="Fechar" title="Fechar (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <button id="compass" type="button" aria-label="Apontar o norte para cima" title="Apontar o norte para cima">
+    <span aria-hidden="true">N<svg viewBox="0 0 20 24"><path d="M10 1 2 23l8-5 8 5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="map-zoom">
+    <button type="button" id="zoom-in" aria-label="Aproximar" title="Aproximar"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <button type="button" id="zoom-out" aria-label="Afastar" title="Afastar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20"/></svg></button>
+  </div>
+  <div class="map-bottom">
+    <p id="map-hint">Arraste para girar e inclinar. Use a roda ou dois dedos para ampliar.</p>
+    <div class="map-controls" role="group" aria-label="Explorar o relevo">
+      <button id="orbit" type="button" aria-pressed="true">Girar</button>
+      <button id="move" type="button" aria-pressed="false">Mover</button>
+      <button id="left" type="button" aria-label="Esquerda" title="Esquerda"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="right" type="button" aria-label="Direita" title="Direita"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="up" type="button" aria-label="Para cima" title="Para cima"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="downward" type="button" aria-label="Para baixo" title="Para baixo"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+  </div>
+  <div class="map-key">
+    <span class="heights" aria-label="Altitude aproximada de 0 a 535 metros" role="img">0 <i></i> 535 m</span>
+    <span id="exaggeration">Altura ×5</span>
+  </div>
+  <a class="map-credit" href="/assets/terrain.txt" target="_blank" rel="noopener" aria-describedby="new-tab">Copernicus DEM · 30 m ↗</a>
+  <p id="map-status" role="status" data-loading="Carregando relevo…" data-error="Falha ao abrir o mapa. Feche e tente novamente." data-flat="Vista 2D"></p>
+</dialog>
 <main id="content" tabindex="-1">
 <span id="new-tab" hidden>abre em nova aba</span>
 <section id="projects" class="wrap section" aria-labelledby="projects-title" tabindex="-1">
