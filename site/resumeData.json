@@ -1,0 +1,270 @@
+{
+  "pt": {
+    "meta": {
+      "title": "Abner Souza | Full Stack, Arquitetura e IA",
+      "description": "Engenheiro de software desde 2008, especializado em desenvolvimento Full Stack, arquitetura e implantação de soluções de Inteligência Artificial."
+    },
+    "ui": {
+      "navigation": {
+        "home": "Início",
+        "about": "Sobre",
+        "resume": "Experiência",
+        "recommendations": "Recomendações",
+        "contact": "Contato",
+        "show": "Mostrar navegação",
+        "hide": "Ocultar navegação"
+      },
+      "about": "Sobre mim",
+      "contactDetails": "Contato",
+      "contactButton": "Fale comigo",
+      "education": "Formação",
+      "work": "Experiência",
+      "skills": "Competências",
+      "techStack": "Tecnologias",
+      "recommendations": "Recomendações",
+      "getInTouch": "Entre em contato.",
+      "name": "Nome",
+      "email": "E-mail",
+      "subject": "Assunto",
+      "message": "Mensagem",
+      "submit": "Enviar",
+      "addressAndPhone": "Localização",
+      "footer": "Feito com carinho por Abner Souza",
+      "backToTop": "Voltar ao início"
+    },
+    "main": {
+      "name": "Abner Souza",
+      "occupation": "Engenheiro de Software Full Stack",
+      "description": "Engenharia de software full stack, integrações e IA aplicada.",
+      "bio": "Desde 2008, Abner desenvolve produtos digitais para empresas de saúde, eventos, tecnologia e serviços financeiros. Seu trabalho vai da interface à infraestrutura, com foco em integrações, busca de informações e automação de processos.",
+      "contactmessage": "Vamos conversar sobre desenvolvimento de software, arquitetura, treinamento ou implantação de soluções de IA.",
+      "email": "abnersouzaa@gmail.com",
+      "address": {
+        "city": "Florianópolis",
+        "state": "SC",
+        "country": "Brasil"
+      },
+      "image": "abner-souza.jpeg",
+      "social": []
+    },
+    "resume": {
+      "education": [
+        {
+          "school": "FATEC",
+          "degree": "Tecnologia em Jogos Digitais",
+          "graduated": "Dezembro de 2012",
+          "description": "Formação superior com base em engenharia de software, programação, design de sistemas interativos e desenvolvimento de produtos digitais."
+        }
+      ],
+      "work": [
+        {
+          "company": "Hyve Group",
+          "title": "Engenheiro de Software Full Stack",
+          "years": "Prestação de serviços",
+          "description": "Desenvolvimento full stack de produtos digitais, aplicações web, APIs e serviços em nuvem para a Hyve Group. Atuação no desenvolvimento de funcionalidades, integração de sistemas, infraestrutura e entrega contínua, desde a definição dos requisitos até a disponibilização em produção.",
+          "stack": "TypeScript, JavaScript, Node.js, React, APIs, cloud, infraestrutura e CI/CD"
+        },
+        {
+          "company": "GreenSphere AI",
+          "url": "https://greensphere.ai/",
+          "title": "Engenheiro de Software Full Stack",
+          "years": "2026",
+          "description": "Participação no desenvolvimento do BidManager, plataforma baseada em inteligência artificial para busca documental e geração de respostas em setores regulados. Atuação em frontend, backend, processamento de documentos, busca vetorial, integração com modelos de linguagem e controle de acesso por espaço de trabalho.",
+          "stack": "Node.js, Express, React, Vite, Prisma, PostgreSQL, LanceDB, Qdrant, OpenAI, embeddings, reranking, RAG, APIs, AWS, Docker, OpenTelemetry, segurança e isolamento de dados"
+        },
+        {
+          "company": "HLTH (antiga HealthXL)",
+          "url": "https://hlth.com/",
+          "title": "Engenheiro de Software Full Stack",
+          "years": "2021 - Dezembro de 2025",
+          "description": "Desenvolvimento e manutenção de plataformas digitais para o ecossistema global de inovação em saúde, incluindo soluções de conteúdo, comunidade e gestão de eventos. Participação na evolução da HealthXL para HLTH, com atuação em desenvolvimento full stack, integração de APIs e infraestrutura em nuvem.",
+          "stack": "TypeScript, JavaScript, Node.js, React, APIs, bancos de dados, cloud, CI/CD e integrações"
+        },
+        {
+          "company": "Wrky",
+          "url": "https://www.wrky.com/",
+          "title": "Engenheiro de Software Full Stack",
+          "years": "2022 - 2025",
+          "description": "Desenvolvimento full stack de uma plataforma HR Tech de people analytics e experiência do colaborador. Construção de recursos para transformar dados e feedbacks em insights, apoiar decisões de gestão e identificar fatores ligados a engajamento, bem-estar e retenção de talentos, incluindo iniciativas com Inteligência Artificial.",
+          "stack": "TypeScript, JavaScript, Node.js, aplicações web, APIs, analytics, visualização de dados, cloud e IA"
+        },
+        {
+          "company": "PES - Process Engineering Specialists",
+          "title": "Engenheiro de Software Full Stack",
+          "years": "2019 - 2021",
+          "description": "Entrega de aplicações frontend e backend com documentação, testes automatizados, integração contínua e entrega contínua para projetos internacionais.",
+          "stack": "PHP, Laravel, MySQL, Vue.js, jQuery, Azure DevOps, Docker, AWS S3 e EC2"
+        },
+        {
+          "company": "Rocket Direction",
+          "title": "CTO e Engenheiro de Software",
+          "years": "2017 - 2020",
+          "description": "Responsável pela arquitetura e pelo desenvolvimento de produtos web, atuando no frontend e no backend e aplicando recursos de Progressive Web Apps.",
+          "stack": "Angular, TypeScript, PWA, Sass, Node.js, MongoDB, Docker, Jasmine e Karma"
+        },
+        {
+          "company": "Vitro Software (antiga Sláinte Healthcare)",
+          "title": "Engenheiro de Software Full Stack e Scrum Master",
+          "years": "2014 - 2019",
+          "description": "Desenvolvimento em uma equipe internacional com mais de 16 profissionais, criando soluções personalizadas para saúde em ambiente ágil e também atuando como Scrum Master.",
+          "stack": "TypeScript, Kendo UI, .NET Framework, WCF, OData, Silverlight, SignalR, Mocha e SQL Server"
+        },
+        {
+          "company": "BSA Brasil",
+          "title": "Desenvolvedor de Software",
+          "years": "2008 - 2014",
+          "description": "Desenvolvimento de sistemas corporativos para instituições financeiras brasileiras, incluindo projetos para Banco Bradesco e Banco Cruzeiro do Sul.",
+          "stack": ".NET Framework 3.5 e 4, jQuery, JavaScript, Oracle, sistemas corporativos e integrações para o setor financeiro"
+        }
+      ],
+      "skills": [],
+      "skill_message": "TypeScript, Node.js, React, PHP, Laravel, AWS, Docker, OpenAI, RAG"
+    },
+    "recommendations": {
+      "recommendations": [
+        {
+          "text": "Abner tem uma atitude realizadora e um cuidado genuíno em entregar o melhor para o cliente: entende requisitos, mapeia fluxos e experiência do usuário, cria protótipos, define especificações detalhadas, constrói os recursos necessários e acompanha testes integrados e CI/CD até produção. Ele orienta e lidera engenheiros mais juniores enquanto lida com demandas complexas de clientes e mobiliza o time para entregar o roadmap. É minha primeira escolha para qualquer equipe.",
+          "user": "William Diggin - Diretor de Tecnologia e Engenharia no The Dock, Centro Global de Inovação da Accenture"
+        },
+        {
+          "text": "A excelente atitude e o entusiasmo contagiante de Abner chamaram nossa atenção quando o contratamos na Vitro. Seu alto nível de competência fez com que rapidamente se tornasse uma referência na equipe de engenharia. Abner entende as necessidades por trás das especificações e aplica processos de revisão adequados para atingir metas exigentes com alta qualidade. Tornou-se uma pessoa de referência para engenheiros mais juniores e continuou ampliando suas competências. Seria um grande reforço para qualquer equipe e eu o recomendo fortemente.",
+          "user": "Andrew Murphy - Empreendedor, investidor e mentor em HealthTech"
+        }
+      ]
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Abner Souza | Full Stack, Architecture and AI",
+      "description": "Software engineer since 2008, specialising in Full Stack development, architecture and Artificial Intelligence implementation."
+    },
+    "ui": {
+      "navigation": {
+        "home": "Home",
+        "about": "About",
+        "resume": "Experience",
+        "recommendations": "Recommendations",
+        "contact": "Contact",
+        "show": "Show navigation",
+        "hide": "Hide navigation"
+      },
+      "about": "About me",
+      "contactDetails": "Contact details",
+      "contactButton": "Get in touch",
+      "education": "Education",
+      "work": "Experience",
+      "skills": "Skills",
+      "techStack": "Technologies",
+      "recommendations": "Recommendations",
+      "getInTouch": "Get in touch.",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send",
+      "addressAndPhone": "Location",
+      "footer": "Made with care by Abner Souza",
+      "backToTop": "Back to top"
+    },
+    "main": {
+      "name": "Abner Souza",
+      "occupation": "Full Stack Software Engineer",
+      "description": "Full stack software engineering, integrations and applied AI.",
+      "bio": "Since 2008, Abner has built digital products for healthcare, events, technology and financial services. His work spans interfaces and infrastructure, with a focus on integrations, information retrieval and process automation.",
+      "contactmessage": "Let's talk about software development, architecture, training or the implementation of AI solutions.",
+      "email": "abnersouzaa@gmail.com",
+      "address": {
+        "city": "Florianópolis",
+        "state": "SC",
+        "country": "Brazil"
+      },
+      "image": "abner-souza.jpeg",
+      "social": []
+    },
+    "resume": {
+      "education": [
+        {
+          "school": "FATEC",
+          "degree": "Degree in Digital Game Development",
+          "graduated": "December 2012",
+          "description": "Higher education grounded in software engineering, programming, interactive systems design and digital product development."
+        }
+      ],
+      "work": [
+        {
+          "company": "Hyve Group",
+          "title": "Full Stack Software Engineer",
+          "years": "Contract",
+          "description": "Full stack development of digital products, web applications, APIs and cloud services for Hyve Group. Responsibilities include feature development, system integrations, infrastructure and continuous delivery, covering the software development lifecycle from requirements to production.",
+          "stack": "TypeScript, JavaScript, Node.js, React, APIs, cloud, infrastructure and CI/CD"
+        },
+        {
+          "company": "GreenSphere AI",
+          "url": "https://greensphere.ai/",
+          "title": "Full Stack Software Engineer",
+          "years": "2026",
+          "description": "Contributed to the development of BidManager, an AI-powered platform for document retrieval and response generation in regulated industries. Responsibilities included frontend and backend development, document processing, vector search, language model integration and workspace-level access controls.",
+          "stack": "Node.js, Express, React, Vite, Prisma, PostgreSQL, LanceDB, Qdrant, OpenAI, embeddings, reranking, RAG, APIs, AWS, Docker, OpenTelemetry, security and data isolation"
+        },
+        {
+          "company": "HLTH (formerly HealthXL)",
+          "url": "https://hlth.com/",
+          "title": "Full Stack Software Engineer",
+          "years": "2021 - December 2025",
+          "description": "Developed and maintained digital platforms for the global healthcare innovation ecosystem, including content, community and event management solutions. Contributed to the evolution of HealthXL into HLTH through full stack development, API integrations and cloud infrastructure.",
+          "stack": "TypeScript, JavaScript, Node.js, React, APIs, databases, cloud, CI/CD and integrations"
+        },
+        {
+          "company": "Wrky",
+          "url": "https://www.wrky.com/",
+          "title": "Full Stack Software Engineer",
+          "years": "2022 - 2025",
+          "description": "Full stack development of an HR Tech platform for people analytics and employee experience. Built capabilities that turn data and feedback into insights, support management decisions and identify factors connected to engagement, wellbeing and talent retention, including Artificial Intelligence initiatives.",
+          "stack": "TypeScript, JavaScript, Node.js, web applications, APIs, analytics, data visualisation, cloud and AI"
+        },
+        {
+          "company": "PES - Process Engineering Specialists",
+          "title": "Full Stack Software Engineer",
+          "years": "2019 - 2021",
+          "description": "Delivered documented frontend and backend applications with automated tests, continuous integration and continuous delivery for international projects.",
+          "stack": "PHP, Laravel, MySQL, Vue.js, jQuery, Azure DevOps, Docker, AWS S3 and EC2"
+        },
+        {
+          "company": "Rocket Direction",
+          "title": "CTO and Software Engineer",
+          "years": "2017 - 2020",
+          "description": "Responsible for product architecture and development across frontend and backend, including Progressive Web App capabilities.",
+          "stack": "Angular, TypeScript, PWA, Sass, Node.js, MongoDB, Docker, Jasmine and Karma"
+        },
+        {
+          "company": "Vitro Software (formerly Sláinte Healthcare)",
+          "title": "Full Stack Software Engineer and Scrum Master",
+          "years": "2014 - 2019",
+          "description": "Worked in an international team of more than 16 professionals, building highly customised healthcare solutions in an agile environment and also serving as Scrum Master.",
+          "stack": "TypeScript, Kendo UI, .NET Framework, WCF, OData, Silverlight, SignalR, Mocha and SQL Server"
+        },
+        {
+          "company": "BSA Brasil",
+          "title": "Software Developer",
+          "years": "2008 - 2014",
+          "description": "Developed enterprise systems for Brazilian financial institutions, including projects for Banco Bradesco and Banco Cruzeiro do Sul.",
+          "stack": ".NET Framework 3.5 and 4, jQuery, JavaScript, Oracle, enterprise systems and financial-services integrations"
+        }
+      ],
+      "skills": [],
+      "skill_message": "TypeScript, Node.js, React, PHP, Laravel, AWS, Docker, OpenAI, RAG"
+    },
+    "recommendations": {
+      "recommendations": [
+        {
+          "text": "Abner has a can-do attitude with due consideration and concern for delivering the best for the client: understanding requirements, capturing workflows and user experience, prototyping innovative solutions, agreeing detailed specifications, building the necessary assets, and following integrated testing and CI/CD through to production. Abner will mentor and lead junior engineers while dealing with complex client demands and bringing the team together to deliver the roadmap. He is the first choice for any team.",
+          "user": "William Diggin - Director of Technology & Engineering at The Dock, Accenture's Global Centre for Innovation"
+        },
+        {
+          "text": "Abner's superb attitude and infectious enthusiasm stood out when we hired him at Vitro. His high level of competence quickly made him a key member of our engineering team. Abner considers the needs behind the specifications and applies appropriate review processes that enable demanding targets to be met with high-quality output. He became a go-to person for junior engineers and has continued to develop his skills. He would be an asset to any team and I highly recommend him.",
+          "user": "Andrew Murphy - HealthTech entrepreneur, investor and mentor"
+        }
+      ]
+    }
+  }
+}

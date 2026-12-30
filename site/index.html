@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fd">
+<title>Abner Souza | Full Stack, Arquitetura e IA</title>
+<meta name="description" content="Engenheiro de software full stack em Florianópolis. Aplicações web, integrações e inteligência artificial desde a busca documental até a automação.">
+<meta property="og:title" content="Abner Souza | Full Stack, Arquitetura e IA">
+<meta property="og:description" content="Experiência em produtos digitais, APIs, busca documental e inteligência artificial.">
+<meta property="og:image" content="https://abner-souza.web.app/assets/abner.jpg">
+<meta property="og:url" content="https://abner-souza.web.app/">
+<link rel="icon" href="/assets/as.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/instrument.woff2">
+<link rel="stylesheet" href="/portfolio.css">
+<script defer src="/island.js"></script>
+<script defer src="/portfolio.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M3 12l9 9 9-9"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+  <symbol id="pdf" viewBox="0 0 24 24"><path d="M12 2v14M6 10l6 6 6-6M3 16v5h18v-5"/></symbol>
+</svg>
+<a class="skip" href="#projects" data-i="skip">Ir para o conteúdo</a>
+<header id="home">
+  <div class="bar wrap">
+    <a href="#home" class="logo" aria-label="Abner Souza"><img src="/assets/as.svg" alt="" width="53" height="38"></a>
+    <nav id="nav" aria-label="Menu">
+      <a data-i="projects" href="#projects">Projetos</a><a data-i="about" href="#about">Sobre</a>
+      <a data-i="resume" href="#resume">Experiência</a><a data-i="recommendations" href="#recommendations">Recomendações</a>
+    </nav>
+    <div class="choices">
+      <div class="langs"><button type="button" aria-pressed="true" lang="pt-BR" aria-label="Português" data-lang="pt">PT</button><span>/</span><button type="button" aria-pressed="false" lang="en" aria-label="English" data-lang="en">EN</button></div>
+      <a class="talk" href="#contact"><span data-i="contact">Contato</span><svg><use href="#arrow"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-label="Menu" aria-controls="nav"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="intro wrap">
+    <h1>Abner Souza</h1>
+    <p data-i="role">Engenheiro de Software Full Stack</p>
+    <p class="specialty" data-i="specialty">Arquitetura de software e IA aplicada</p>
+    <div class="actions">
+      <a href="#projects"><span data-i="see">Ver projetos</span><svg><use href="#down"/></svg></a>
+      <a href="/Abner-Souza-CV.pdf" target="_blank" rel="noopener"><span data-i="cv">Currículo (PDF)</span><svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <canvas id="land" aria-hidden="true"></canvas>
+  <div class="base wrap">
+    <div class="location"><svg><use href="#globe"/></svg><span>Florianópolis, <span data-i="country">Brasil</span></span><time></time></div>
+    <button id="terrain" type="button" aria-pressed="false" hidden><svg><use href="#layers"/></svg><span data-i="terrain">Ver relevo</span></button>
+  </div>
+</header>
+<main>
+<section id="projects" class="wrap section" aria-labelledby="projects-title">
+  <span id="skills" aria-hidden="true"></span>
+  <h2 id="projects-title" data-i="projectsTitle">Projetos em destaque</h2>
+  <div class="products">
+    <article class="product fraterna">
+      <a href="https://fraterna.app/" target="_blank" rel="noopener noreferrer" aria-labelledby="fraterna-name">
+        <div class="product-art">
+          <div class="site-preview">
+            <div class="address-bar" aria-hidden="true">fraterna.app</div>
+            <img src="/assets/fraterna.jpg" width="1120" height="543" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+        <h3 id="fraterna-name">Fraterna<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+      </a>
+      <p data-i="fraternaStory">A Fraterna reúne a gestão financeira de escolas e turmas, a venda de ingressos por Pix e o Bazar, marketplace da comunidade em desenvolvimento. Tesoureiros acompanham contribuições e pendências, registram despesas com comprovantes e fecham o mês com relatórios para as famílias.</p>
+      <p class="tech" data-i="fraternaTools">Next.js · TypeScript · PostgreSQL · Pix</p>
+    </article>
+    <article class="product pulse">
+      <a href="https://app.pulsesustentabilidade.com.br/" target="_blank" rel="noopener noreferrer" aria-labelledby="pulse-name">
+        <div class="product-art">
+          <div class="site-preview">
+            <div class="address-bar" aria-hidden="true">app.pulsesustentabilidade.com.br</div>
+            <img src="/assets/pulse-app.jpg" width="1540" height="747" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+        <h3 id="pulse-name">Pulse Sustentabilidade<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+      </a>
+      <p data-i="pulseStory">O Pulse extrai dados de notas fiscais para o inventário de carbono. O analista confere cada valor no documento original antes do cálculo das emissões. Um assistente de IA ajuda a consultar o inventário e localizar as evidências de cada lançamento.</p>
+      <p class="tech" data-i="pulseTools">Node.js · PostgreSQL · Assistente de IA</p>
+    </article>
+  </div>
+  <details id="more-work">
+    <summary><span data-i="moreWork">Outros exemplos técnicos</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+    <div class="skills-layout">
+      <div id="topics" aria-label="Tecnologias" role="group"></div>
+      <div id="examples" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </details>
+</section>
+<section id="about" class="wrap about">
+  <div class="portrait"><img src="/assets/abner.jpg" width="140" height="140" alt="Abner Souza" loading="lazy"><h2 data-i="about">Sobre</h2></div>
+  <div><p id="bio"></p><a href="#contact" class="textlink"><span data-i="write">Fale comigo</span><svg><use href="#arrow"/></svg></a></div>
+</section>
+<section id="resume" class="wrap section">
+  <div class="line"><h2 data-i="resume">Experiência</h2>
+    <a href="/Abner-Souza-CV.pdf" download class="textlink"><span data-i="download">Baixar currículo</span><svg><use href="#pdf"/></svg></a>
+  </div>
+  <div id="jobs"></div>
+  <div class="degree"><h3 data-i="education">Formação</h3><div id="school"></div></div>
+</section>
+<section id="recommendations">
+  <div class="wrap">
+    <div class="line"><h2 data-i="recommendations">Recomendações</h2><div class="arrows"><button id="prev" aria-label="Anterior"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="Próxima"><svg><use href="#arrow"/></svg></button></div></div>
+    <figure aria-live="polite" aria-atomic="true"><blockquote></blockquote><figcaption></figcaption></figure>
+  </div>
+</section>
+</main>
+<footer id="contact" class="wrap">
+  <h2 data-i="hello">Contato</h2>
+  <div class="contact">
+    <div><p id="invitation"></p><a class="email" href="mailto:abnersouzaa@gmail.com">abnersouzaa@gmail.com<svg><use href="#arrow"/></svg></a><button id="copy" hidden data-i="copy">Copiar e-mail</button></div>
+    <form id="contactForm">
+      <label><span data-i="name">Nome</span><input id="contactName" required autocomplete="name" maxlength="80"></label>
+      <label><span data-i="email">E-mail</span><input id="contactEmail" type="email" required autocomplete="email" maxlength="180"></label>
+      <label><span data-i="subject">Assunto</span><input id="contactSubject" maxlength="120"></label>
+      <label><span data-i="message">Mensagem</span><textarea id="contactMessage" maxlength="1300" rows="3" required></textarea></label>
+      <button class="talk" type="submit"><span data-i="send">Abrir no e-mail</span><svg><use href="#arrow"/></svg></button>
+    </form>
+  </div>
+  <div class="end"><a href="#home" class="logo"><img src="/assets/as.svg" alt="Abner Souza" width="42" height="30"></a>
+    <a href="https://www.mapzen.com/blog/terrain-tile-service/" rel="noopener" target="_blank" data-i="source">Relevo de Florianópolis · Mapzen, SRTM</a>
+    <a href="#home" class="back"><span data-i="top">Voltar ao início</span><svg><use href="#down"/></svg></a>
+  </div>
+</footer>
+<noscript><a href="/Abner-Souza-CV.pdf">Abner Souza · CV</a></noscript>
+</body></html>
