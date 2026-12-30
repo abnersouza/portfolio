@@ -1,4 +1,8 @@
 Santa Catarina Island · Florianópolis, SC, Brazil
+
+Central ridges in ilha.bin · Mapzen Terrain Tiles / SRTM
+https://www.mapzen.com/blog/terrain-tile-service/
+
 Copernicus DEM GLO-30 · S28 W049 · 1 arc second
 
 Elevation data in floripa.png, cropped, masked and quantised for this visualisation,

@@ -18,6 +18,7 @@
   }
   const languages = all('.langs a');
   function syncLocation() {
+    if (location.hash === '#map') history.replaceState(null, '', location.pathname + location.search);
     for (const link of languages) link.hash = location.hash;
     const target = document.getElementById(location.hash.slice(1));
     if (target?.matches('#jobs summary')) target.parentElement.open = true;

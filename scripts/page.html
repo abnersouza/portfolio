@@ -78,51 +78,18 @@
   <div class="base wrap">
     <div class="location"><svg aria-hidden="true"><use href="#globe"/></svg><span>Florianópolis, {{country}}</span><time title="{{clock}}"></time></div>
     <div class="island-tools" hidden>
-      <button id="rotate" hidden type="button" aria-haspopup="dialog" aria-controls="map" title="{{drag}}">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6l2 2V3M20 8h-5M21 12a9 9 0 0 1-15 6l-2-2v5M4 16h5"/></svg>
+      <button id="reset" type="button" hidden aria-label="{{reset}}" title="{{reset}}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>
+      </button>
+      <button id="rotate" type="button" title="{{drag}}" aria-describedby="drag-help">
+        <span id="drag-help" hidden>{{drag}}</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 17c4.6-.5 8-2.5 8-5 0-2.9-4.5-5.25-10-5.25S2 9.1 2 12c0 2.3 2.8 4.2 7 4.95M6 13.5l3.5 3.6-4 2.8"/></svg>
         <span>{{rotate}}</span>
       </button>
       <button id="terrain" type="button" title="{{hint}}" data-wire="{{terrain}}" data-solid="{{solid}}"><svg aria-hidden="true"><use href="#layers"/></svg><span>{{terrain}}</span></button>
     </div>
   </div>
 </header>
-<dialog id="map" aria-labelledby="map-title" aria-describedby="map-hint">
-  <canvas id="globe-view" role="img" aria-label="{{mapAlt}}"></canvas>
-  <div class="map-heading">
-    <h2 id="map-title">{{islandName}}</h2>
-    <div class="regions" role="group" aria-label="{{explore}}">
-      <button id="reset" type="button">{{reset}}</button>
-      <button type="button" data-area="north">{{north}}</button>
-      <button type="button" data-area="centre">{{centre}}</button>
-      <button type="button" data-area="south">{{south}}</button>
-    </div>
-  </div>
-  <button type="button" id="close" autofocus aria-label="{{close}}" title="{{close}} (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-  <button id="compass" type="button" aria-label="{{orient}}" title="{{orient}}">
-    <span aria-hidden="true">N<svg viewBox="0 0 20 24"><path d="M10 1 2 23l8-5 8 5Z" fill="currentColor"/></svg></span>
-  </button>
-  <div class="map-zoom">
-    <button type="button" id="zoom-in" aria-label="{{closer}}" title="{{closer}}"><svg aria-hidden="true"><use href="#plus"/></svg></button>
-    <button type="button" id="zoom-out" aria-label="{{farther}}" title="{{farther}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20"/></svg></button>
-  </div>
-  <div class="map-bottom">
-    <p id="map-hint">{{drag}}</p>
-    <div class="map-controls" role="group" aria-label="{{explore}}">
-      <button id="orbit" type="button" aria-pressed="true">{{orbit}}</button>
-      <button id="move" type="button" aria-pressed="false">{{move}}</button>
-      <button id="left" type="button" aria-label="{{left}}" title="{{left}}"><svg aria-hidden="true"><use href="#down"/></svg></button>
-      <button id="right" type="button" aria-label="{{right}}" title="{{right}}"><svg aria-hidden="true"><use href="#down"/></svg></button>
-      <button id="up" type="button" aria-label="{{up}}" title="{{up}}"><svg aria-hidden="true"><use href="#down"/></svg></button>
-      <button id="downward" type="button" aria-label="{{downward}}" title="{{downward}}"><svg aria-hidden="true"><use href="#down"/></svg></button>
-    </div>
-  </div>
-  <div class="map-key">
-    <span class="heights" aria-label="{{heightKey}}" role="img">0 <i></i> 535 m</span>
-    <span id="exaggeration">{{heightFactor}}</span>
-  </div>
-  <a class="map-credit" href="/assets/terrain.txt" target="_blank" rel="noopener" aria-describedby="new-tab">Copernicus DEM · 30 m ↗</a>
-  <p id="map-status" role="status" data-loading="{{loading}}" data-error="{{mapError}}" data-flat="{{flat}}"></p>
-</dialog>
 <main id="content" tabindex="-1">
 <span id="new-tab" hidden>{{newTab}}</span>
 <section id="projects" class="wrap section" aria-labelledby="projects-title" tabindex="-1">
@@ -190,7 +157,7 @@
   <div class="end">
     <a href="#home" class="logo" aria-label="{{author}} · {{home}}"><img src="/assets/as.svg" alt="" width="42" height="30"></a>
     <a href="{{githubUrl}}" aria-label="{{github}}">GitHub</a>
-    <a class="credit" href="https://www.mapzen.com/blog/terrain-tile-service/" rel="noopener" target="_blank" aria-describedby="new-tab">{{source}}</a>
+    <a class="credit" href="/assets/terrain.txt" rel="noopener" target="_blank" aria-describedby="new-tab">{{source}}</a>
     <a href="#home" class="back"><span>{{top}}</span><svg aria-hidden="true"><use href="#down"/></svg></a>
   </div>
 </footer>
