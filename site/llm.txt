@@ -1,0 +1,15 @@
+# Abner Souza
+
+> Full stack software engineer based in Florianópolis, Brazil, building digital products since 2008. His current focus includes software architecture, integrations and applied AI.
+
+## Portfolio
+
+- [Português](https://abner-souza.web.app/index.md): projetos, experiência profissional, formação e contato.
+- [English](https://abner-souza.web.app/en/index.md): featured projects, engineering experience, education and contact.
+
+## Optional
+
+- [Site em português](https://abner-souza.web.app/): portfólio, recomendações e currículo.
+- [English website](https://abner-souza.web.app/en/): interactive portfolio and recommendations.
+- [CV (PDF)](https://abner-souza.web.app/Abner-Souza-CV.pdf): downloadable résumé.
+- [GitHub](https://github.com/abnersouza): public repositories.

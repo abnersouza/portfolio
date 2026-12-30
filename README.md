@@ -1,77 +1,49 @@
-# Portfolio
+# Abner Souza
 
-## ❔ About
+[Português](https://abner-souza.web.app/) · [English](https://abner-souza.web.app/en/)
 
-Personal Portfolio, few free to update and use for your personal portfolio.
+Firebase Hosting serves the static files in `site/`.
+The profile, projects, work history, references, contact link and CV are available with JavaScript disabled.
+The previous React implementation in `src/` and `public/` is retained for reference.
+Its npm scripts do not produce the deployed pages.
 
-[Abner Souza Portfolio](https://abner-souza.web.app/)
+## Editing the portfolio
 
-<p align="center"><b>Screenshot</b></p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/abnersouza/portfolio/master/public/images/abnersouza.png" alt="Portfolio" />
-</p>
+1. Update both locales in `site/resumeData.json`.
+   Edit the shared markup in `scripts/page.html` and product links or structured data in `scripts/sync-content.mjs`.
+2. Run `node scripts/sync-content.mjs` with Node.js 18 or later.
+   Commit the HTML, Markdown, sitemap, robots and both LLM files together with their sources.
+   Run `node scripts/sync-content.mjs --check` to detect stale output.
+3. Edit `site/portfolio.css`, `site/portfolio.js` and `site/island.js` directly.
+   Keep the 640 px, 960 px and original-width WebP previews in sync with the fallback JPEGs.
+   Refresh the two 1200 × 630 social cards when changing the hero or branding.
 
-## 🛠 Tech Stack
+The content script uses only Node built-ins.
+To preview the site locally, serve `site/` at the web root.
 
-The list of the main techs used in this project.
-
-### Frontend
-
-- [React](https://reactjs.org/)
-
-### Hosting
-
-- [Firebase](https://firebase.com/)
-
-## Installation
-
-Fork the Repository:
-
-Simply click on the “fork” button of the repository page on GitHub.
-
-Clone the Repository:
-
-```
-git clone https://github.com/abnersouza/portfolio.git
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-### How to use
+Open [Português](http://127.0.0.1:8000/) and [English](http://127.0.0.1:8000/en/).
+Use the Firebase Hosting emulator to review redirects, headers and the custom 404 page.
 
-Inside the public folder update with your personal information the following files:
+## Interaction and release checks
 
-- public/index.html # Title and MetaTags.
+- Drag the island sideways or use the rotation controls with the arrow keys.
+  Check that vertical scrolling, reset, Escape and line view work on a narrow screen.
+- Follow a technical example to its work entry, switch languages and confirm the fragment stays intact.
+  Check keyboard focus and reduced motion.
+- The contact form opens a local email draft.
+  No message is submitted to Firebase.
+- Check `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llm.txt`, `/index.md` and `/en/index.md`.
+  The old photo URL still redirects and the legacy service worker retires old caches.
 
-- public/resumeData.json # All the information data for the portfolio.
+For an approved release, verify the Firebase project and run `firebase deploy --only hosting --project abner-souza`.
+Confirm both canonical pages, the CV and a missing URL on the live site.
+The previous release can be restored from the Firebase Hosting dashboard.
 
-- public/Abner-Souza-CV.pdf # Remove and add your own curriculum in a pdf format.
+## License
 
-- public/images/abner-souza.jpeg # Add your own profile picture
-
-- public/images/abnersouza.png # Add your own portfolio screenshot
-
-### How to run/build
-
-```bash
-# Navigate to root directory
-> cd ./portfolio
-
-# Install all dependencies
-> npm install
-
-# Run localhost
-> npm run start
-
-# Build for production, it creates a folder called /build
-> npm run build
-
-```
-
-### Open your browser
-
-```
-http://localhost:3000
-```
-
-## 📜 License
-
-This project is under [MIT License](https://github.com/abnersouza/portfolio/blob/master/LICENSE)
+[MIT](LICENSE).
+See [the font license](site/assets/OFL.txt) for Instrument Sans.

@@ -1,9 +1,9 @@
-// Height samples of the central ridges of Santa Catarina Island. Each unit = 2 m.
-// Rows go from west to east. Elevation is exaggerated for an oblique drawing.
+// Mapzen/SRTM elevation samples. Each unit is 2 m, rows run from west to east.
 (async () => {
-  const canvas = document.querySelector('#land');
-  const context = canvas.getContext('2d', {alpha: false});
-  const control = document.querySelector('#terrain');
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const canvas = $('#land');
+  const context = canvas.getContext('2d', { alpha:false });
   if (!context) return;
   const response = await fetch('/assets/ilha.bin');
   if (!response.ok) return;
@@ -11,74 +11,162 @@
   const cols = 720, rows = 240;
   if (samples.length !== rows * cols) return;
 
-  let frame = 0;
+  const header = $('#home');
+  const actions = $('.actions');
+  const control = $('#terrain');
+  const rotate = $('#rotate');
+  const panel = $('#angles');
+  const slider = $('#angle');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const color = (a,b,t) => 'rgb(' + a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',') + ')';
-  const ink = [5, 26, 89], sea = [20, 80, 218], sky = [244, 248, 255];
+  const color = (a,b,t) => 'rgb(' + a.map((v,i) => Math.round(v+(b[i]-v)*t)).join(',') + ')';
+  const ink = [5,26,89], sea = [20,80,218];
+  const palette = Array.from({ length:rows }, (_, j) => {
+    const t = j/(rows-1);
+    return t < .47 ? color([208,224,255],sea,t/.47) : color(sea,ink,(t-.47)/.53);
+  });
+  const ripples = Float32Array.from({length:cols}, (_, k) => Math.sin(k*.081));
+  const crests = Float32Array.from({length:cols}, (_, k) => Math.cos(k*.081));
+  let angle = 0, wire = false, frame = 0, settle, preview = false, lastView;
+
   function draw() {
     frame = 0;
     const width = canvas.clientWidth, height = canvas.clientHeight;
-    const ratio = Math.min(2, devicePixelRatio || 1);
     if (!width || !height) return;
+    const mobile = width < 740;
+    const actionsEnd = mobile ? actions.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top : 0;
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    const view = [width, height, actionsEnd, ratio, angle, wire, preview].join('/');
+    if (view === lastView) return;
+    lastView = view;
     if (canvas.width !== Math.round(width*ratio) || canvas.height !== Math.round(height*ratio)) {
       canvas.width = Math.round(width*ratio);
       canvas.height = Math.round(height*ratio);
     }
-    const wire = control.getAttribute('aria-pressed') === 'true';
     context.setTransform(ratio,0,0,ratio,0,0);
     context.fillStyle = '#f4f8ff';
     context.fillRect(0,0,width,height);
-    const mobile = width < 740;
     const edge = mobile ? .76 : .625;
-    const actionsEnd = document.querySelector('.actions').getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
     const maxY = mobile ? Math.min(height*.35,Math.max(0,height*edge-actionsEnd-38)) : height*.57;
+    const radians = angle*Math.PI/180;
+    const sin = Math.sin(radians), cos = Math.cos(radians);
+    const stride = preview ? 2 : 1;
     context.lineWidth = wire ? .8 : .68;
-    context.lineJoin='round';
-    for(let j=0;j<rows;j++) {
+    context.lineJoin = 'round';
+
+    // Project the height grid around the central ridge, back to front.
+    // At zero degrees this matches the original view of the island.
+    for (let j=0; j<rows; j+=stride) {
       const t = j/(rows-1);
       const scale = (mobile ? 1.37 : 1.16) + t*.22;
-      const y0 = (edge + (1.044-edge)*t )*height;
-      const pos = .76*width;
-      const low = Math.max(0,Math.floor((.72-pos/(width*scale))*cols)-2);
-      const high = Math.min(cols-1, Math.ceil((.72+(1-pos/width)/scale)*cols)+2);
+      const depth = t-.34;
+      const shift = sin*(.27 - depth*.51);
+      const stepX = scale/cols;
+      const startX = .76 - .72*scale;
+      const low = Math.max(0, Math.floor(-startX/stepX)-2);
+      const high = Math.min(cols-1, Math.ceil((1-startX)/stepX)+2);
+      const horizon = edge + (1.044-edge)*(.34 + depth*cos);
+      const wave = 1.3*Math.cos(t*18), phase = 1.3*Math.sin(t*18);
       const path = new Path2D();
-      let x;
-      for(let k=low;k<=high;k++){
-        x = pos+(k/cols-.72)*width*scale;
-        const u=x/width;
-        const emphasis = mobile ? .76+.24*u : .25+.75*(1/(1+Math.exp(-11*(u-.583))));
-        const alt = samples[j*cols+k]/232;
-        const y=y0+(mobile ? .036 : .15)*(1-u)*height - maxY*emphasis*alt + 1.3*Math.sin(k*.081+t*18);
-        path.lineTo(x,y);
+      const offset = j*cols;
+      for (let k=low; k<=high; k+=stride) {
+        const x = startX + k*stepX;
+        // Taper horizontal movement near the edges so the finite grid covers the viewport.
+        const u = x + 3*x*(1-x)*(shift + (cos-1)*(x-.76));
+        const depthShift = sin*(x-.76)*.14;
+        const emphasis = mobile ? .76+.24*u : .25+.75/(1+Math.exp(-11*(u-.583)));
+        const altitude = samples[offset+k]/232;
+        const y = (horizon+depthShift+(mobile ? .036 : .15)*(1-u))*height
+          - maxY*emphasis*altitude + wave*ripples[k] + phase*crests[k];
+        if (k===low) path.moveTo(u*width,y);
+        else path.lineTo(u*width,y);
       }
-      const fill=t<.47?color([208,224,255],sea,t/.47):color(sea,ink,(t-.47)/.53);
-      context.strokeStyle = wire ? fill : (t<.26?'rgba(255,255,255,.75)':'rgba(179,220,255,.65)');
-      context.fillStyle = wire ? '#f4f8ff' : fill;
-      path.lineTo(x,height+5);
+      path.lineTo(width+5,height+5);
       path.lineTo(-5,height+5);
       path.closePath();
+      context.fillStyle = wire ? '#f4f8ff' : palette[j];
+      context.strokeStyle = wire ? palette[j] : (t<.26 ? 'rgba(255,255,255,.75)' : 'rgba(179,220,255,.65)');
       context.fill(path);
       context.stroke(path);
     }
     canvas.classList.add('ready');
   }
-  const schedule=()=>{if(!frame) frame=requestAnimationFrame(draw)};
-  control.hidden = false;
-  control.addEventListener('click',()=>{
-    const state=control.getAttribute('aria-pressed')!=='true';
-    control.setAttribute('aria-pressed',String(state));
-    document.querySelector('#home').classList.toggle('wire',state);
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function finish() {
+    clearTimeout(settle);
+    preview = false;
     schedule();
+  }
+  function setAngle(value, moving = false) {
+    slider.value = String(Math.round(value));
+    if (angle === slider.valueAsNumber && moving) return;
+    angle = slider.valueAsNumber;
+    slider.setAttribute('aria-valuetext', angle + '°');
+    preview = moving;
+    clearTimeout(settle);
+    if (moving) settle = setTimeout(finish, 140);
+    schedule();
+  }
+  function togglePanel(open, restore = false) {
+    panel.hidden = !open;
+    rotate.setAttribute('aria-expanded', String(open));
+    if (open) slider.focus({preventScroll:true});
+    else if (restore) rotate.focus({preventScroll:true});
+  }
+  control.onclick = () => {
+    wire = !wire;
+    control.querySelector('span').textContent = wire ? control.dataset.solid : control.dataset.wire;
+    header.classList.toggle('wire',wire);
+    finish();
+  };
+  rotate.onclick = () => togglePanel(panel.hidden);
+  $('#close').onclick = () => togglePanel(false,true);
+  $('#reset').onclick = () => setAngle(0);
+  $('#left').onclick = () => setAngle(angle-5);
+  $('#right').onclick = () => setAngle(angle+5);
+  slider.oninput = () => setAngle(slider.valueAsNumber,true);
+  slider.onchange = finish;
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) togglePanel(false,true);
   });
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    canvas.parentElement.addEventListener('pointermove',e=>{
-      if (reduce.matches || e.pointerType!=='mouse') return;
-      canvas.style.setProperty('--offset', (1-2*e.clientX/canvas.clientWidth)+'%');
+  for (const name of ['pointerdown','focusin']) {
+    document.addEventListener(name, event => {
+      if (!panel.hidden && !event.target.closest('#angles, #rotate')) togglePanel(false);
     });
   }
+
+  let drag;
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    canvas.setPointerCapture(event.pointerId);
+    drag = { id:event.pointerId, x:event.clientX, angle, scale:70/canvas.clientWidth };
+    canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (drag?.id === event.pointerId) {
+      setAngle(drag.angle + (event.clientX-drag.x)*drag.scale,true);
+    } else if (!reduce.matches && event.pointerType === 'mouse') {
+      canvas.style.setProperty('--offset', (1-2*event.clientX/canvas.clientWidth)+'%');
+    }
+  });
+  canvas.addEventListener('lostpointercapture', event => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    canvas.classList.remove('dragging');
+    finish();
+  });
+
   const changes = new ResizeObserver(schedule);
   changes.observe(canvas);
-  changes.observe(document.querySelector('.intro'));
+  changes.observe($('.intro'));
+  if (typeof IntersectionObserver === 'function') {
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !panel.hidden) togglePanel(false);
+    });
+    visibility.observe(header);
+  }
   draw();
-})().catch(()=>{ /* The header has a CSS fallback if the relief data is unavailable. */ });
-
+  $('.island-tools').hidden = false;
+})().catch(() => { /* Keep the CSS landscape and hide controls when terrain is unavailable. */ });

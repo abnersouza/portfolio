@@ -1,8 +1,8 @@
 {
   "pt": {
     "meta": {
-      "title": "Abner Souza | Full Stack, Arquitetura e IA",
-      "description": "Engenheiro de software desde 2008, especializado em desenvolvimento Full Stack, arquitetura e implantação de soluções de Inteligência Artificial."
+      "title": "Abner Souza | Engenheiro de Software Full Stack e IA",
+      "description": "Engenheiro de software full stack em Florianópolis. Desde 2008, desenvolvo produtos digitais, APIs e integrações. Conheça meus projetos de arquitetura e IA."
     },
     "ui": {
       "navigation": {
@@ -30,7 +30,51 @@
       "submit": "Enviar",
       "addressAndPhone": "Localização",
       "footer": "Feito com carinho por Abner Souza",
-      "backToTop": "Voltar ao início"
+      "backToTop": "Voltar ao início",
+      "skip": "Ir para o conteúdo",
+      "expertise": "Tecnologias",
+      "specialty": "Arquitetura de software e IA aplicada",
+      "see": "Ver projetos",
+      "cv": "Currículo (PDF)",
+      "country": "Brasil",
+      "terrain": "Ver em linhas",
+      "solid": "Ver em cores",
+      "write": "Fale comigo",
+      "projects": "Projetos",
+      "projectsTitle": "Projetos em destaque",
+      "moreWork": "Outros exemplos técnicos",
+      "fraternaStory": "A Fraterna reúne a gestão financeira de escolas e turmas, a venda de ingressos por Pix e o Bazar, marketplace da comunidade em desenvolvimento. Tesoureiros acompanham contribuições e pendências, registram despesas com comprovantes e fecham o mês com relatórios para as famílias.",
+      "pulseStory": "O Pulse extrai dados de notas fiscais para o inventário de carbono. O analista confere cada valor no documento original antes do cálculo das emissões. Um assistente de IA ajuda a consultar o inventário e localizar as evidências de cada lançamento.",
+      "fraternaTools": "Next.js · TypeScript · PostgreSQL · Pix",
+      "pulseTools": "Node.js · PostgreSQL · Assistente de IA",
+      "download": "Baixar currículo",
+      "hello": "Contato",
+      "copy": "Copiar e-mail",
+      "copied": "E-mail copiado",
+      "send": "Abrir no e-mail",
+      "top": "Voltar ao início",
+      "source": "Relevo de Florianópolis · Mapzen, SRTM",
+      "prev": "Recomendação anterior",
+      "next": "Próxima recomendação",
+      "hint": "Relevo estilizado da Ilha de Santa Catarina.",
+      "imgAlt": "Abner Souza, engenheiro de software full stack. Relevo azul da Ilha de Santa Catarina.",
+      "nav": "Navegação principal",
+      "language": "Idioma",
+      "copyFailed": "Selecione o endereço e copie manualmente.",
+      "optional": "opcional",
+      "newTab": "abre em nova aba",
+      "contactHelp": "O envio é feito no seu aplicativo de e-mail.",
+      "fraternaAlt": "Página inicial da Fraterna para escolas e turmas",
+      "pulseAlt": "Página inicial do Pulse Sustentabilidade para inventários de carbono",
+      "github": "Perfil no GitHub",
+      "rotate": "Girar ilha",
+      "rotation": "Ângulo da ilha",
+      "reset": "Centralizar",
+      "left": "Girar para a esquerda",
+      "right": "Girar para a direita",
+      "drag": "Arraste a ilha para os lados ou use as setas.",
+      "close": "Fechar",
+      "clock": "Hora local em Florianópolis"
     },
     "main": {
       "name": "Abner Souza",
@@ -44,8 +88,13 @@
         "state": "SC",
         "country": "Brasil"
       },
-      "image": "abner-souza.jpeg",
-      "social": []
+      "image": "/assets/abner.jpg",
+      "social": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/abnersouza"
+        }
+      ]
     },
     "resume": {
       "education": [
@@ -131,12 +180,41 @@
           "user": "Andrew Murphy - Empreendedor, investidor e mentor em HealthTech"
         }
       ]
-    }
+    },
+    "examples": [
+      {
+        "name": "Aplicações web",
+        "question": "Como transformar feedback em informação para gestores?",
+        "detail": "Na Wrky, as respostas dos colaboradores alimentam relatórios de engajamento e retenção. A aplicação reúne dados do backend e apresenta tendências para que os gestores identifiquem onde investigar.",
+        "tools": [
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "APIs"
+        ],
+        "company": "Wrky"
+      },
+      {
+        "name": "Cloud e entrega contínua",
+        "question": "Como levar uma mudança do código à produção?",
+        "detail": "Na PES, o trabalho reuniu desenvolvimento de interfaces e serviços, testes automatizados e documentação. A integração e a entrega contínuas fizeram parte do processo de publicação das aplicações.",
+        "tools": [
+          "PHP",
+          "Laravel",
+          "Vue.js",
+          "MySQL",
+          "Docker",
+          "Azure DevOps",
+          "AWS"
+        ],
+        "company": "PES"
+      }
+    ]
   },
   "en": {
     "meta": {
-      "title": "Abner Souza | Full Stack, Architecture and AI",
-      "description": "Software engineer since 2008, specialising in Full Stack development, architecture and Artificial Intelligence implementation."
+      "title": "Abner Souza | Full Stack Software Engineer & Applied AI",
+      "description": "Full stack software engineer in Florianópolis, Brazil. Explore my work in software architecture, APIs and applied AI, from document search to automation."
     },
     "ui": {
       "navigation": {
@@ -164,7 +242,51 @@
       "submit": "Send",
       "addressAndPhone": "Location",
       "footer": "Made with care by Abner Souza",
-      "backToTop": "Back to top"
+      "backToTop": "Back to top",
+      "skip": "Skip to content",
+      "expertise": "Technologies",
+      "specialty": "Software architecture and applied AI",
+      "see": "View projects",
+      "cv": "Résumé (PDF)",
+      "country": "Brazil",
+      "terrain": "Line view",
+      "solid": "Colour view",
+      "write": "Get in touch",
+      "projects": "Projects",
+      "projectsTitle": "Selected projects",
+      "moreWork": "More engineering examples",
+      "fraternaStory": "Fraterna combines school finances and ticket sales via Pix. Its community marketplace, Bazar, is in development. Treasurers track contributions and outstanding payments, attach receipts to expenses and close the books each month with reports for families.",
+      "pulseStory": "Pulse extracts data from invoices for carbon inventories. Analysts verify each value on the original page before calculating emissions. An AI assistant helps them explore the inventory and find supporting documents for individual entries.",
+      "fraternaTools": "Next.js · TypeScript · PostgreSQL · Pix",
+      "pulseTools": "Node.js · PostgreSQL · AI assistant",
+      "download": "Download résumé",
+      "hello": "Contact",
+      "copy": "Copy email",
+      "copied": "Email copied",
+      "send": "Open in email app",
+      "top": "Back to top",
+      "source": "Florianópolis terrain · Mapzen, SRTM",
+      "prev": "Previous recommendation",
+      "next": "Next recommendation",
+      "hint": "Stylised terrain of Santa Catarina Island.",
+      "imgAlt": "Abner Souza, full stack software engineer. Blue relief map of Santa Catarina Island.",
+      "nav": "Main navigation",
+      "language": "Language",
+      "copyFailed": "Select the address and copy it manually.",
+      "optional": "optional",
+      "newTab": "opens in a new tab",
+      "contactHelp": "You send the message in your email app.",
+      "fraternaAlt": "Fraterna home page for schools and classes",
+      "pulseAlt": "Pulse Sustentabilidade home page for carbon inventories",
+      "github": "GitHub profile",
+      "rotate": "Rotate island",
+      "rotation": "Island angle",
+      "reset": "Centre",
+      "left": "Rotate left",
+      "right": "Rotate right",
+      "drag": "Drag the island sideways or use the arrow keys.",
+      "close": "Close",
+      "clock": "Local time in Florianópolis"
     },
     "main": {
       "name": "Abner Souza",
@@ -178,8 +300,13 @@
         "state": "SC",
         "country": "Brazil"
       },
-      "image": "abner-souza.jpeg",
-      "social": []
+      "image": "/assets/abner.jpg",
+      "social": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/abnersouza"
+        }
+      ]
     },
     "resume": {
       "education": [
@@ -265,6 +392,35 @@
           "user": "Andrew Murphy - HealthTech entrepreneur, investor and mentor"
         }
       ]
-    }
+    },
+    "examples": [
+      {
+        "name": "Web applications",
+        "question": "How can employee feedback help managers spot a problem?",
+        "detail": "At Wrky, employee feedback feeds engagement and retention reports. The application brings together data from the backend and shows managers trends they can investigate.",
+        "tools": [
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "APIs"
+        ],
+        "company": "Wrky"
+      },
+      {
+        "name": "Cloud and delivery",
+        "question": "How does a change get from code to production?",
+        "detail": "At PES, development covered interfaces, services, automated testing and documentation. Continuous integration and delivery supported the release of web applications.",
+        "tools": [
+          "PHP",
+          "Laravel",
+          "Vue.js",
+          "MySQL",
+          "Docker",
+          "Azure DevOps",
+          "AWS"
+        ],
+        "company": "PES"
+      }
+    ]
   }
 }
